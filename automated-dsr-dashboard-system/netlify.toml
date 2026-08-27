@@ -1,0 +1,26 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 requires Node 20.9+; pin a known-good LTS.
+  NODE_VERSION = "20.18.1"
+  NPM_FLAGS = "--legacy-peer-deps"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Official Next.js runtime: handles App Router, server components,
+# route handlers and middleware as Netlify Functions automatically.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  # Drizzle + node-postgres must stay external (native bindings).
+  external_node_modules = ["pg", "pg-native"]
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
